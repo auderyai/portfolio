@@ -81,7 +81,13 @@ portfolio/
 │   ├── smart-factory.png       # About 스마트 팩토리 이미지
 │   └── seong-mark.png          # 이름의 성을 형상화한 로고
 └── screenshots/
-    └── desktop.jpg             # 데스크톱 화면 예시
+    ├── desktop.jpg             # 데스크톱 화면
+    ├── mobile-01.jpg           # 모바일 화면 1
+    ├── mobile-02.jpg           # 모바일 화면 2
+    ├── mobile-03.jpg           # 모바일 화면 3
+    ├── dark-mode.png           # 다크 모드 화면
+    ├── vscode-live-server.png  # VS Code에서 Live Server 실행 증빙
+    └── live-server-browser.png # 로컬 서버 브라우저 실행 증빙
 ```
 
 웹페이지 실행에 반드시 필요한 것은 `index.html`, `css`, `js`, `images`입니다. `README.md`, `rule.md`, `screenshots`는 과제 설명과 제출을 위한 자료입니다.
@@ -753,7 +759,8 @@ GitHub Pages 배포 후 최신 Chrome에서 다음 순서로 시험합니다.
 | 폼 실제 이메일 전송 | 선택 미구현 | 유효성 검사까지만 구현 |
 | GitHub Pages 배포 | 업로드 후 설정 | 저장소 `Settings → Pages` |
 | 데스크톱 스크린샷 | 완료 | `screenshots/desktop.jpg` |
-| 모바일·다크 모드 스크린샷 | 배포 후 추가 | 실제 기기 또는 Chrome에서 촬영 |
+| 모바일·다크 모드 스크린샷 | 완료 | `screenshots/mobile-01.jpg` ~ `mobile-03.jpg`, `dark-mode.png` |
+| VS Code + Live Server 실행 증빙 | 완료 | VS Code `Port : 5500`, 브라우저 `127.0.0.1:5500/index.html` 확인 |
 
 ## 14. 스크린샷
 
@@ -763,11 +770,30 @@ GitHub Pages 배포 후 최신 Chrome에서 다음 순서로 시험합니다.
 
 ### 모바일
 
-GitHub Pages 배포 후 휴대폰에서 실제 화면을 캡처하여 `screenshots/mobile.jpg`로 추가합니다.
+아래 3장은 실제 모바일 브라우저에서 확인한 반응형 화면입니다.
+
+| 모바일 화면 1 | 모바일 화면 2 | 모바일 화면 3 |
+| --- | --- | --- |
+| <img src="screenshots/mobile-01.jpg" width="280" alt="모바일 스마트팩토리 소개 화면"> | <img src="screenshots/mobile-02.jpg" width="280" alt="모바일 엔지니어 소개 화면"> | <img src="screenshots/mobile-03.jpg" width="280" alt="모바일 포트폴리오 첫 화면"> |
 
 ### 다크 모드
 
-GitHub Pages 배포 후 다크 모드 화면을 캡처하여 `screenshots/dark-mode.jpg`로 추가합니다.
+마지막 제공 화면은 데스크톱 다크 모드가 적용된 상태입니다.
+
+![데스크톱 다크 모드 화면](screenshots/dark-mode.png)
+
+### VS Code + Live Server 실제 실행 검증
+
+2026년 12월 10일 Windows 환경에서 VS Code를 직접 실행해 다음 항목을 확인했습니다.
+
+- VS Code에서 `C:\cdsy\cdsy2_1_1` 폴더와 `index.html`을 열었습니다.
+- Live Server를 실행해 VS Code 상태 표시줄의 `Port : 5500`을 확인했습니다.
+- Chrome 주소창에서 `127.0.0.1:5500/index.html`을 확인했습니다.
+- 로컬 서버가 렌더링한 포트폴리오 화면과 다크 모드 적용 상태를 확인했습니다.
+
+| VS Code · Live Server 실행 | Chrome · 로컬 서버 렌더링 |
+| --- | --- |
+| <img src="screenshots/vscode-live-server.png" width="560" alt="VS Code 상태 표시줄에 Port 5500이 표시된 Live Server 실행 화면"> | <img src="screenshots/live-server-browser.png" width="560" alt="Chrome 주소창에 127.0.0.1:5500/index.html이 표시된 로컬 실행 화면"> |
 
 ## 15. 문제 해결
 
@@ -813,7 +839,7 @@ GitHub Pages 배포 후 다크 모드 화면을 캡처하여 `screenshots/dark-m
 4. 모바일 스크린샷
 5. 다크 모드 스크린샷
 
-배포가 끝나면 README의 배포 상태 문구를 실제 공개 완료 상태로 바꾸고 모바일·다크 모드 스크린샷을 추가하면 최종 제출 조건이 모두 충족됩니다.
+데스크톱·모바일·다크 모드와 VS Code + Live Server 실행 증빙은 모두 추가했습니다. GitHub Pages 공개 배포 여부는 저장소의 `Settings → Pages`와 `Actions`에서 최종 확인합니다.
 
 ## 17. 개인정보와 보안
 
