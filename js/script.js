@@ -1,5 +1,6 @@
 const GITHUB_USER = "auderyai";
 const API_URL = `https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=100`;
+const FORM_ENDPOINT = "https://formspree.io/f/mqpbpapl";
 
 const state = {
   theme: "light",
@@ -332,6 +333,7 @@ contactForm.querySelectorAll("input, textarea").forEach((field) => {
 contactForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const fields = [...contactForm.querySelectorAll("input, textarea")];
+  const submitButton = contactForm.querySelector("button[type='submit']");
   const isValid = fields.map(validateField).every(Boolean);
 
   state.form.submitted = true;
@@ -342,12 +344,29 @@ contactForm.addEventListener("submit", (event) => {
     return;
   }
 
-  formResult.textContent = "입력 확인이 완료되었습니다. 실제 전송 기능은 연결 전입니다.";
-  contactForm.reset();
-  fields.forEach((field) => {
-    field.setAttribute("aria-invalid", "false");
-    field.closest(".form-field").classList.remove("invalid");
-  });
+  submitButton.disabled = true;
+  formResult.textContent = "메시지를 전송하는 중입니다.";
+
+  fetch(FORM_ENDPOINT, {
+    method: "POST",
+    body: new FormData(contactForm),
+    headers: { Accept: "application/json" },
+  })
+    .then((response) => {
+      if (!response.ok) throw new Error("전송에 실패했습니다.");
+      formResult.textContent = "문의가 성공적으로 전송되었습니다.";
+      contactForm.reset();
+      fields.forEach((field) => {
+        field.setAttribute("aria-invalid", "false");
+        field.closest(".form-field").classList.remove("invalid");
+      });
+    })
+    .catch(() => {
+      formResult.textContent = "전송에 실패했습니다. 잠시 후 다시 시도해 주세요.";
+    })
+    .finally(() => {
+      submitButton.disabled = false;
+    });
 });
 
 const startTyping = () => {
