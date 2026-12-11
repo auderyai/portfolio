@@ -44,20 +44,61 @@ const formatDate = (dateString) => new Intl.DateTimeFormat("ko-KR", {
   day: "numeric",
 }).format(new Date(dateString));
 
-const closeMenu = () => {
+const focusableMenuElements = () => [
+  ...navMenu.querySelectorAll('a[href], button:not([disabled])'),
+].filter((element) => element && element.getClientRects().length > 0);
+
+const closeMenu = ({ restoreFocus = false } = {}) => {
   navMenu.classList.remove("active");
   menuButton.classList.remove("active");
   document.body.classList.remove("menu-open");
   menuButton.setAttribute("aria-expanded", "false");
   menuButton.setAttribute("aria-label", "메뉴 열기");
+
+  if (restoreFocus) menuButton.focus();
 };
 
 menuButton.addEventListener("click", () => {
-  const isActive = navMenu.classList.toggle("active");
-  menuButton.classList.toggle("active", isActive);
-  document.body.classList.toggle("menu-open", isActive);
-  menuButton.setAttribute("aria-expanded", String(isActive));
-  menuButton.setAttribute("aria-label", isActive ? "메뉴 닫기" : "메뉴 열기");
+  const isActive = menuButton.getAttribute("aria-expanded") === "true";
+
+  if (isActive) {
+    closeMenu({ restoreFocus: true });
+    return;
+  }
+
+  navMenu.classList.add("active");
+  menuButton.classList.add("active");
+  document.body.classList.add("menu-open");
+  menuButton.setAttribute("aria-expanded", "true");
+  menuButton.setAttribute("aria-label", "메뉴 닫기");
+  navMenu.querySelector("a[href]")?.focus();
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+    closeMenu({ restoreFocus: true });
+    return;
+  }
+
+  if (event.key !== "Tab" || menuButton.getAttribute("aria-expanded") !== "true") return;
+
+  const focusable = focusableMenuElements();
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+
+  if (!first || !last) return;
+
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+});
+
+window.addEventListener("resize", () => {
+  if (window.matchMedia("(min-width: 64rem)").matches) closeMenu();
 });
 
 navLinks.forEach((link) => {
@@ -73,7 +114,13 @@ navLinks.forEach((link) => {
 });
 
 const getInitialTheme = () => {
-  const savedTheme = localStorage.getItem("portfolio-theme");
+  let savedTheme = null;
+
+  try {
+    savedTheme = localStorage.getItem("portfolio-theme");
+  } catch {
+    savedTheme = null;
+  }
 
   if (savedTheme === "light" || savedTheme === "dark") {
     return savedTheme;
@@ -91,7 +138,13 @@ const renderTheme = () => {
 
 const setTheme = (theme) => {
   state.theme = theme;
-  localStorage.setItem("portfolio-theme", theme);
+
+  try {
+    localStorage.setItem("portfolio-theme", theme);
+  } catch {
+    // Private browsing modes may block storage; the current page still updates.
+  }
+
   renderTheme();
 };
 
