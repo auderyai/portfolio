@@ -51,6 +51,7 @@ const focusableMenuElements = () => [
 const closeMenu = ({ restoreFocus = false } = {}) => {
   navMenu.classList.remove("active");
   menuButton.classList.remove("active");
+  header.classList.remove("menu-open");
   document.body.classList.remove("menu-open");
   menuButton.setAttribute("aria-expanded", "false");
   menuButton.setAttribute("aria-label", "메뉴 열기");
@@ -68,6 +69,7 @@ menuButton.addEventListener("click", () => {
 
   navMenu.classList.add("active");
   menuButton.classList.add("active");
+  header.classList.add("menu-open");
   document.body.classList.add("menu-open");
   menuButton.setAttribute("aria-expanded", "true");
   menuButton.setAttribute("aria-label", "메뉴 닫기");
