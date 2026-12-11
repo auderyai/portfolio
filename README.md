@@ -106,26 +106,74 @@ portfolio/
 `index.html`의 `<head>`에서 외부 CSS와 JavaScript를 다음과 같이 연결합니다.
 
 ```html
-<link rel="stylesheet" href="css/style.css">
-<script src="js/script.js" defer></script>
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <!-- 페이지 내용 -->
+</body>
+</html>
 ```
 
 `defer`는 HTML 분석을 방해하지 않고 JavaScript 파일을 내려받은 뒤, 문서 구조가 준비되면 실행하게 합니다.
+
+폴더별 파일은 다음처럼 참조합니다.
+
+```text
+index.html          ← HTML 구조
+css/style.css       ← 화면 스타일
+js/script.js        ← 메뉴·테마·폼 동작
+images/             ← HTML에서 참조하는 이미지
+```
 
 ### 6.2 시맨틱 HTML 구조
 
 시맨틱 태그는 해당 영역의 의미를 브라우저, 검색엔진, 화면 낭독기에 알려줍니다. 이 프로젝트에서는 다음 기준으로 구조를 나눴습니다.
 
 ```html
-<header>...</header>
+<header class="site-header" id="site-header">
+  <nav class="nav container" aria-label="주요 메뉴">
+    <a class="brand" href="#home">SY.ENGINEER</a>
+    <button class="menu-toggle" type="button"
+      aria-controls="nav-menu" aria-expanded="false">
+      메뉴
+    </button>
+    <div class="nav-menu" id="nav-menu">
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
 <main>
-  <section id="home">...</section>
-  <section id="about">...</section>
-  <section id="skills">...</section>
-  <section id="projects">...</section>
-  <section id="contact">...</section>
+  <section id="home" aria-labelledby="hero-title">
+    <h1 id="hero-title">현장을 이해하고 기술을 성과로 연결합니다.</h1>
+  </section>
+  <section id="about" aria-labelledby="about-title">
+    <h2 id="about-title">About</h2>
+  </section>
+  <section id="skills" aria-labelledby="skills-title">
+    <h2 id="skills-title">Skills</h2>
+  </section>
+  <section id="projects" aria-labelledby="projects-title">
+    <h2 id="projects-title">Projects</h2>
+  </section>
+  <section id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact</h2>
+  </section>
 </main>
-<footer>...</footer>
+<footer class="site-footer">
+  <p>© 이성영. 기술과 현장을 잇습니다.</p>
+</footer>
 ```
 
 - `<header>`: 사이트의 상단 메뉴
